@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SK Umme Salma | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Optional Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #a1b5df;
+      --sidebar-bg: #eef4ff;
+      --accent: #60a5fa;
+      --accent-soft: #e0ecff;
+      --text-main: #1f2933;
+      --text-muted: #6b7280;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #f0f7ff 0, #f5f7fb 40%, #f9fafb 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout */
+
+    .page {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    /* Sidebar */
+
+    .sidebar {
+      background: linear-gradient(165deg, var(--sidebar-bg), #5e687a);
+      border-radius: 24px;
+      padding: 22px 20px;
+      border: 1px solid #bec6df;
+      box-shadow: 0 18px 40px rgba(87, 113, 176, 0.13);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 16px;
+      height: fit-content;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 3px solid #8396c4;
+      margin-bottom: 16px;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .name {
+      font-size: 1.4rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .role {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      margin-top: 10px;
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(96, 165, 250, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #5a82d8;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(129, 145, 167, 0.25);
+      margin: 16px 0 14px;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #2b5794;
+      margin-bottom: 8px;
+      align-self: flex-start;
+    }
+
+    .contact-list {
+      width: 100%;
+      font-size: 0.85rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(245, 241, 241, 0.82);
+      margin-bottom: 6px;
+      border: 1px solid rgba(229, 230, 232, 0.7);
+    }
+
+    .contact-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      background: var(--accent-soft);
+    }
+
+    .contact-text {
+      overflow-wrap: anywhere;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .small-pill {
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(253, 252, 252, 0.9);
+      border: 1px solid #eaecf1;
+      white-space: nowrap;
+    }
+
+    .resume-link {
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .resume-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 0;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: #dbd4d9;
+      color: rgb(9, 98, 131);
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.25);
+    }
+
+    .resume-btn:hover {
+      opacity: 0.97;
+    }
+
+    /* Main content */
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .intro-card {
+      background: #d2d7ece6;
+      padding: 18px 20px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .intro-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .intro-meta {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .chips {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 50px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .section {
+      background: #d2d7ece6;
+      border-radius: 20px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 0.8rem;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #b9b9c1;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .subsection-title {
+      font-size: 0.86rem;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    ul {
+      list-style: none;
+      font-size: 0.86rem;
+    }
+
+    ul li {
+      margin-bottom: 5px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    /* Timeline */
+
+    .timeline {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.86rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: #8492cbe6;
+    }
+
+    .tl-item {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 12px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #d6d7dfe6;
+      border: 2px solid var(--accent);
+    }
+
+    .tl-role {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .tl-place {
+      font-size: 0.85rem;
+    }
+
+    .tl-time {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .project-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .project-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin: 10px 0 20px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: 18px;
+      }
+      .sidebar-inner-stack {
+        width: 100%;
+      }
+      .avatar {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sidebar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .name, .role {
+        text-align: left;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="avatar">
+      <!-- Replace src with your hosted image path when deploying -->
+      <img src="salma_pic.jpeg" alt="SK Umme Salma" />
+    </div>
+
+    <div class="sidebar-inner-stack">
+      <div class="name">SK Umme Salma</div>
+      <div class="role"></div>
+      <span class="badge">Cloud &amp; AI • Open to Opportunities</span>
+
+      <div class="divider"></div>
+
+      <div class="sidebar-section-title">Contact</div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-text">
+            <a href="mailto:sheikhkummesalma@gmail.com">sheikhkummesalma@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🔗</div>
+          <div class="contact-text">
+            <a href="https://www.linkedin.com/in/sk-umme-salma" target="_blank" rel="noopener">
+              linkedin.com/in/sk-umme-salma
+            </a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💻</div>
+          <div class="contact-text">
+            <a href="https://github.com/sk-ummesalma" target="_blank" rel="noopener">
+              github.com/sk-ummesalma
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="sidebar-section-title">Focus Areas</div>
+      <div class="pill-row">
+        <span class="small-pill">MERN Stack</span>
+        <span class="small-pill">Cloud Computing</span>
+        <span class="small-pill">IoT Projects</span>
+        <span class="small-pill">Data Visualization</span>
+      </div>
+
+      <div class="resume-link">
+        <a href="/mnt/data/SK Umme Salma_res (1).pdf" target="_blank" rel="noopener">
+          <button class="resume-btn">View Full Resume</button>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- Intro -->
+    <section class="intro-card">
+      <h2>Hello, I’m Salma 👋</h2>
+      <p class="intro-meta">
+        B.Tech in Computer Science &amp; Engineering (Artificial Intelligence) • India
+      </p>
+      <p>
+        I’m a graduate passionate about building clean, responsive web applications and exploring cloud-based
+        solutions. My interests lie in <strong>full stack development with MERN</strong>, <strong>cloud computing</strong>,
+        and <strong>IoT-powered systems</strong>. I enjoy converting ideas into functional interfaces and
+        optimizing user experience through thoughtful design.
+      </p>
+      <div class="chips">
+        <span class="chip">Open to Full-Time Roles</span>
+        <span class="chip">Virtual &amp; On-site</span>
+        <span class="chip">Ready to Relocate</span>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">Skills Snapshot</div>
+        <div class="section-sub">Tech &amp; Soft Skills</div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="subsection-title">Technical</div>
+          <div class="tag-grid">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Java (Intermediate)</span>
+            <span class="tag">Python (Beginner)</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Full Stack Web Development</span>
+            <span class="tag">AWS Cloud</span>
+            <span class="tag">Azure Fundamentals</span>
+            <span class="tag">CISCO Networking</span>
+            <span class="tag">Cybersecurity Basics</span>
+            <span class="tag">Data Visualization</span>
+            <span class="tag">Machine Learning Basics</span>
+            <span class="tag">IoT Systems</span>
+          </div>
+        </div>
+        <div>
+          <div class="subsection-title">Soft Skills</div>
+          <ul>
+            <li>• Strong communication and presentation</li>
+            <li>• Team collaboration and coordination</li>
+            <li>• Problem-solving and analytical thinking</li>
+            <li>• Time management and decision-making</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web Dev Practice / HTML & CSS Tasks -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">Web Development Practice</div>
+        <div class="section-sub">HTML &amp; CSS Exercises</div>
+      </div>
+      <ul>
+        <li>
+          <strong>HTML &amp; CSS Basics</strong> – Created a personal portfolio webpage using HTML
+          (headings, lists, tables, hyperlinks, forms) and styled it with CSS selectors.
+        </li>
+        <li>
+          <strong>Responsive Layout</strong> – Developed a responsive webpage using DIV, the CSS box model,
+          and the W3.CSS framework.
+        </li>
+        <li>
+          <strong>Styled Components</strong> – Designed a webpage for a college event with images,
+          tables, and a styled navigation menu using CSS.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Experience -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">Experience</div>
+        <div class="section-sub">Recent Roles &amp; Internships</div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-role">Cloud Computing Intern</div>
+          <div class="tl-place">CareerX (Virtual)</div>
+          <div class="tl-time">Jan 2023 – Dec 2023</div>
+          <ul>
+            <li>Worked with AWS cloud services to host and manage cloud instances.</li>
+            <li>Gained hands-on exposure to service deployment and cloud-based process design.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-role">Data Visualization Intern</div>
+          <div class="tl-place">Tata (Virtual)</div>
+          <div class="tl-time">Jul 2024 – Jul 2024</div>
+          <ul>
+            <li>Built dashboards and visual reports to support management-level decision-making.</li>
+            <li>Improved transparency of system performance through clear visual insights.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-role">Front-End Developer Intern</div>
+          <div class="tl-place">Stumagz (Virtual)</div>
+          <div class="tl-time">May 2023 – Jun 2023</div>
+          <ul>
+            <li>Created interactive web pages using HTML, CSS, and JavaScript.</li>
+            <li>Developed a quiz application and multiple templates to enhance client engagement.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">Projects</div>
+        <div class="section-sub">IoT &amp; Smart Systems</div>
+      </div>
+
+      <div>
+        <div class="project-title">
+          Enhancing Efficiency and Security in Automated Street Lighting System
+        </div>
+        <div class="project-meta">
+          Dec 2023 – May 2024 • Major Project
+        </div>
+        <ul>
+          <li>Designed an IoT-based system for predictive maintenance of public street lights.</li>
+          <li>Used machine learning for real-time illumination analysis to improve reliability and safety.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="project-title">Automatic Street Light Using IoT</div>
+        <div class="project-meta">Sep 2023</div>
+        <ul>
+          <li>Built an automatic street light control system using IoT concepts and Python.</li>
+          <li>Focused on energy efficiency through sensor-based automation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Education & Achievements -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-title">Education &amp; Highlights</div>
+        <div class="section-sub">Academic Journey</div>
+      </div>
+
+      <div>
+        <div class="project-title">B.Tech – Computer Science &amp; Engineering (AI)</div>
+        <div class="project-meta">
+          Ravindra College of Engineering for Women, Kurnool • Jan 2020 – Jun 2024 • CGPA: 8.0 / 10
+        </div>
+        <ul>
+          <li>Studied Cloud Computing, Software Development, Data Visualization, and Machine Learning.</li>
+          <li>Led a team of four on a major IoT-based public lighting project.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="project-title">Achievements</div>
+        <ul>
+          <li>🏅 Secured a Top 3 position in a Web 3.0 Workshop Project (Dec 2023) among 15 teams.</li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Designed by SK Umme Salma • Looking forward to contributing to full stack MERN and cloud-based projects.
+    </p>
+
+  </main>
+</div>
+
+</body>
+</html>
